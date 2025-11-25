@@ -5,6 +5,7 @@ export const requests = pgTable('requests', {
   name: varchar('name', { length: 255 }).notNull(),
   phone: varchar('phone', { length: 50 }).notNull(),
   city: varchar('city', { length: 100 }).notNull(),
+  telegram: varchar('telegram', { length: 255 }).default(''),
   completed: boolean('completed').notNull().default(false),
   createdAt: timestamp('created_at').notNull().defaultNow()
 });

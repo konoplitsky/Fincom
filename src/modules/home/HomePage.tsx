@@ -4,8 +4,7 @@ import { AboutSection } from './sections/AboutSection';
 import { OffersSection } from './sections/OffersSection';
 import { WhySection } from './sections/WhySection';
 import { ProgramsSection } from './sections/ProgramsSection';
-import { CalloutSection } from './sections/CalloutSection';
-import { ApplicationSection } from './sections/ApplicationSection';
+import { ApplicationSection } from './sections/ApplicationSection/ApplicationSection';
 import { ContactsSection } from './sections/ContactsSection';
 
 export function HomePage() {
@@ -17,7 +16,6 @@ export function HomePage() {
       <OffersSection />
       <WhySection />
       <ProgramsSection />
-      {/*<CalloutSection />*/}
       <ApplicationSection />
       <ContactsSection />
     </main>

@@ -40,7 +40,7 @@ export const AboutSection = () => {
           </div>
         </div>
       </div>
-      <div className='flex-1 overflow-hidden rounded-3xl border border-border bg-gray-50 p-1'>
+      <div className='flex-1 overflow-hidden rounded-3xl'>
         <div className='relative h-[360px] w-full overflow-hidden rounded-[24px] bg-gray-100'>
           <Image
             src='/aboutUs.jpg'

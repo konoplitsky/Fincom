@@ -5,6 +5,7 @@ import { ReactNode } from 'react';
 import { Providers } from '@/app/providers';
 import { i18n, Locale } from '@/i18n-config';
 import { getMessagesByLocale } from '@/src/utils/helpers/getMessagesByLocale';
+import { Toaster } from '@/components/ui/sonner';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -49,7 +50,10 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
       <body
         className={`${geistSans.variable} ${geistMono.variable} bg-white text-foreground antialiased`}
       >
-        <Providers i18n={{ locale, messages, timeZone }}>{children}</Providers>
+        <Providers i18n={{ locale, messages, timeZone }}>
+          {children}
+          <Toaster />
+        </Providers>
       </body>
     </html>
   );

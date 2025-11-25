@@ -12,7 +12,8 @@ export async function POST(req: Request) {
       .values({
         name: data.name,
         phone: data.phone,
-        city: data.city
+        city: data.city,
+        telegram: data.telegram
       })
       .returning();
 
