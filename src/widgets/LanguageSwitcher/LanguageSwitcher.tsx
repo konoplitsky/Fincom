@@ -24,14 +24,13 @@ export function LanguageSwitcher() {
   return (
     <Tabs value={locale} onValueChange={handleLanguageChange} aria-busy={isPending}>
       <TabsList>
-        <TabsTrigger value='ru'>
+        <TabsTrigger value='ru' className='cursor-pointer'>
           <RussiaFlagIcon /> RU
         </TabsTrigger>
-        <TabsTrigger value='uz'>
+        <TabsTrigger value='uz' className='cursor-pointer'>
           <UzbekistanFlagIcon /> UZ
         </TabsTrigger>
       </TabsList>
     </Tabs>
   );
 }
-

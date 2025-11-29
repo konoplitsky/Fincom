@@ -24,13 +24,13 @@ export function BurgerMenu() {
         <Button
           variant='ghost'
           size='icon'
-          className='rounded-full bg-black/50 backdrop-blur-sm text-white'
+          className='rounded-full bg-black/50 backdrop-blur-sm text-white cursor-pointer'
         >
           <Menu className='h-7 w-7' />
         </Button>
       </SheetTrigger>
 
-      <SheetContent className='px-4 py-4 shadow-xl'>
+      <SheetContent className='px-4 shadow-xl'>
         <SheetTitle>
           <VisuallyHidden>Меню навигации</VisuallyHidden>
         </SheetTitle>
@@ -40,7 +40,7 @@ export function BurgerMenu() {
             <button
               key={item.key}
               onClick={() => handleClick(item.href)}
-              className='text-left hover:text-black/70'
+              className='text-left hover:text-black/70 cursor-pointer'
             >
               {formatMessage(`fincom_navigation_${item.key}`)}
             </button>

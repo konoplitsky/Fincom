@@ -132,7 +132,7 @@ export const ApplicationSection = () => {
               <Button
                 type='submit'
                 size='lg'
-                className='h-14 rounded-full px-12 text-lg font-medium'
+                className='h-14 rounded-full px-12 text-lg font-medium cursor-pointer'
                 disabled={isPending}
               >
                 {isPending ? formatMessage('site_loading') : formatMessage('fincom_form_submit')}
