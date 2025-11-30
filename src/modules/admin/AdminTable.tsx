@@ -49,7 +49,6 @@ export const AdminTable = () => {
               <TableHead>Телефон</TableHead>
               <TableHead>Город</TableHead>
               <TableHead>Telegram</TableHead>
-              <TableHead>Lead #</TableHead>
               <TableHead>Выполнено</TableHead>
               <TableHead>Создана</TableHead>
             </TableRow>
@@ -62,7 +61,6 @@ export const AdminTable = () => {
                 <TableCell>{lead.phone}</TableCell>
                 <TableCell>{lead.city}</TableCell>
                 <TableCell>{lead.telegram}</TableCell>
-                <TableCell>{lead.leadNumber}</TableCell>
                 <TableCell>{lead.completed ? 'Да' : 'Нет'}</TableCell>
                 <TableCell>{formatDate(lead.createdAt)}</TableCell>
               </TableRow>
