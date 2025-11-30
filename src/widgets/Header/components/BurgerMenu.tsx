@@ -7,12 +7,19 @@ import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { LanguageSwitcher } from '@/src/widgets/LanguageSwitcher';
 import { useI18n } from '@/src/utils/hooks/useI18n';
 import { MENU_ITEMS } from '@/src/utils/constants';
+import { useRouter } from 'next/navigation';
 
 export function BurgerMenu() {
   const { formatMessage } = useI18n();
+  const router = useRouter();
 
   const handleClick = (href: string) => {
     const element = document.querySelector(href);
+
+    if (href === '#login') {
+      router.push('/login');
+    }
+
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
