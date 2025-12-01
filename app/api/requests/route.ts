@@ -1,39 +1,29 @@
 import { db } from '@/database';
 import { requests } from '@/database/schema';
 import { NextResponse } from 'next/server';
-import { desc, sql } from 'drizzle-orm';
+import { desc } from 'drizzle-orm';
 
 export async function POST(req: Request) {
   try {
     const data = await req.json();
 
-    const [created] = await db.transaction(async (tx) => {
-      const [result] = await tx
-        .select({ maxLead: sql<number>`MAX(${requests.leadNumber})` })
-        .from(requests);
+    const createdResult = await db
+      .insert(requests)
+      .values({
+        name: data.name,
+        phone: data.phone,
+        city: data.city,
+        telegram: data.telegram
+      })
+      .returning();
 
-      const nextLeadNumber = (result?.maxLead ?? 0) + 1;
-
-      const [newLead] = await tx
-        .insert(requests)
-        .values({
-          name: data.name,
-          phone: data.phone,
-          city: data.city,
-          telegram: data.telegram,
-          leadNumber: nextLeadNumber
-        })
-        .returning();
-
-      return [newLead];
-    });
+    const created = createdResult[0];
 
     const albatoWebhook = process.env.ALBATO_WEBHOOK!;
     await fetch(albatoWebhook, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        leadNumber: created.leadNumber,
         name: created.name,
         phone: created.phone,
         city: created.city,
