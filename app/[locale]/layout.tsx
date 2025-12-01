@@ -7,6 +7,7 @@ import { i18n, Locale } from '@/i18n-config';
 import { getMessagesByLocale } from '@/src/utils/helpers/getMessagesByLocale';
 import { Toaster } from '@/components/ui/sonner';
 import Script from 'next/script';
+import NextTopLoader from 'nextjs-toploader';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -118,6 +119,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
         className={`${geistSans.variable} ${geistMono.variable} bg-white text-foreground antialiased`}
       >
         <Providers i18n={{ locale, messages, timeZone }}>
+          <NextTopLoader color='#000000' />
           {children}
           <Toaster />
         </Providers>

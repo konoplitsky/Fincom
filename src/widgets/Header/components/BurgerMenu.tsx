@@ -7,7 +7,7 @@ import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { LanguageSwitcher } from '@/src/widgets/LanguageSwitcher';
 import { useI18n } from '@/src/utils/hooks/useI18n';
 import { MENU_ITEMS } from '@/src/utils/constants';
-import { useRouter } from 'next/navigation';
+import { useRouter } from 'nextjs-toploader/app';
 
 export function BurgerMenu() {
   const { formatMessage } = useI18n();
