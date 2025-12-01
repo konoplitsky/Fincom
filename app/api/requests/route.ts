@@ -28,24 +28,18 @@ export async function POST(req: Request) {
       return [newLead];
     });
 
-    const bitrixWebhook: string = process.env.BITRIX_WEBHOOK!;
-    const bitrixPayload = {
-      fields: {
-        TITLE: `Лид с сайта #${created.leadNumber}`,
-        NAME: created.name,
-        PHONE: [{ VALUE: created.phone, VALUE_TYPE: 'WORK' }],
-        COMMENTS: `Город: ${created.city}\nTelegram: ${created.telegram}`
-      }
-    };
-
-    const bitrixResponse = await fetch(bitrixWebhook, {
+    const albatoWebhook = process.env.ALBATO_WEBHOOK!;
+    await fetch(albatoWebhook, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(bitrixPayload)
+      body: JSON.stringify({
+        leadNumber: created.leadNumber,
+        name: created.name,
+        phone: created.phone,
+        city: created.city,
+        telegram: created.telegram
+      })
     });
-
-    const bitrixResult = await bitrixResponse.json();
-    console.log('Bitrix response:', bitrixResult);
 
     return NextResponse.json(created, { status: 201 });
   } catch (error) {
