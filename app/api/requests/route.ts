@@ -29,7 +29,13 @@ export async function POST(req: Request) {
         TITLE: `Лид с сайта`,
         NAME: created.name,
         PHONE: [{ VALUE: created.phone, VALUE_TYPE: 'WORK' }],
-        COMMENTS: `Город: ${created.city}\nTelegram: ${created.telegram}`
+        ADDRESS_CITY: created.city,
+        IM: [
+          {
+            VALUE: created.telegram,
+            VALUE_TYPE: 'Telegram'
+          }
+        ]
       }
     };
 

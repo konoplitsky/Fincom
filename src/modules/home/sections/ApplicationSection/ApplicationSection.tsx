@@ -30,7 +30,11 @@ export const ApplicationSection = () => {
     if (!contactValue) return;
 
     mutate(
-      { ...formData, phone: contactMethod === 'phone' ? formData.phone : '' },
+      {
+        ...formData,
+        phone: formData.phone,
+        telegram: formData.telegram
+      },
       {
         onSuccess: () => {
           toast.success(formatMessage('fincom_form_success'));

@@ -121,7 +121,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
         <Providers i18n={{ locale, messages, timeZone }}>
           <NextTopLoader color='#000000' />
           {children}
-          <Toaster />
+          <Toaster richColors />
         </Providers>
       </body>
     </html>
